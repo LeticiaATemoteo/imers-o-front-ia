@@ -1,2 +1,2 @@
-# imers-o-front-ia
+# imersao-front-ia
 Imersão front com IA, construindo uma plataforma inspirada na Netflix
