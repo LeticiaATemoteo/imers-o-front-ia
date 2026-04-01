@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>Netflix</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema claro/escuro">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+        <p>Selecione um perfil para continuar</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="profiles-title">
+            <h2 id="profiles-title">Quem está assistindo?</h2>
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" style="text-decoration: none; color: inherit;">
+                    <article>
+                        <figure>
+                            <img src="/assets/perfil-1.jpg" alt="Personagem gótico de cartola segurando um relógio em cenário de argila.">
+                            <figcaption>Fernando</figcaption>
+                        </figure>
+                    </article>
+                    </a>
+                </li>
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" style="text-decoration: none; color: inherit;"></a>
+                    <article>
+                        <figure>
+                            <img src="/assets/perfil-2.jpg" alt="Uma figura esguia e melancólica, em estilo de animação stop motion, posa no centro de um cenário surreal e gótico repleto de escadas, torres e portas assimétricas.">
+                            <figcaption>Theo</figcaption>
+                        </figure>
+                    </article>
+                    </a>
+                </li>
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" style="text-decoration: none; color: inherit;"></a>
+                    <article>
+                        <figure>
+                            <img src="/assets/perfil-3.jpg" alt="Uma figura esguia e melancólica, em estilo de animação stop motion, posa no centro de um cenário surreal e gótico repleto de escadas, torres e portas assimétricas.">
+                            <figcaption>Letícia</figcaption>
+                        </figure>
+                    </article>
+                    </a>
+                </li>
+
+                <li class="profile">
+                    <a href="catalogo/catalogo.html" style="text-decoration: none; color: inherit;"></a>
+                    <article>
+                        <figure>
+                            <img src="/assets/perfil-4.jpg" alt="Uma figura esguia e melancólica, em estilo de animação stop motion, posa no centro de um cenário surreal e gótico repleto de escadas, torres e portas assimétricas.">
+                            <figcaption>Carol</figcaption>
+                        </figure>
+                    </article>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Netflix</p>
+    </footer>
+
+    <script src="js/index.js"></script>
+    <script src="js/theme-toggle.js"></script>
+</body>
+</html>

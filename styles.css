@@ -1,0 +1,346 @@
+﻿/* Paleta de cores e variáveis para manter consistência. */
+:root {
+  /* Tema Dark (padrão) */
+  --bg: #141414; /* cor de fundo base escura */
+  --bg-2: #0f0f0f; /* variação de fundo ainda mais escura */
+  --text: #e5e5e5; /* cor padrão de texto */
+  --muted: #b3b3b3; /* texto secundário/mudo */
+  --accent: #e50914; /* cor vermelha Netflix (botões, destaques) */
+  --card: rgba(255, 255, 255, 0.07); /* fundo translúcido de tile */
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.35); /* sombra suave */
+  --button-bg: rgba(255, 255, 255, 0.1); /* fundo do botão */
+  --button-hover: rgba(255, 255, 255, 0.15); /* fundo button em hover */
+}
+
+/* Tema Light */
+[data-theme="light"] {
+  --bg: #f5f5f5; /* fundo claro */
+  --bg-2: #ffffff; /* variação ainda mais clara */
+  --text: #333333; /* texto escuro */
+  --muted: #666666; /* texto secundário */
+  --accent: #e50914; /* mantém o vermelho Netflix */
+  --card: rgba(0, 0, 0, 0.05); /* fundo translúcido claro */
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.1); /* sombra mais sutil */
+  --button-bg: rgba(0, 0, 0, 0.08); /* fundo do botão claro */
+  --button-hover: rgba(0, 0, 0, 0.12); /* fundo button em hover */
+}
+
+/* Garante que o box model considera padding/border na largura/altura. */
+* {
+  box-sizing: border-box;
+}
+
+/* Base do body com reset e aparência Netflix. */
+body {
+  margin: 0; /* remove margem padrão */
+  min-height: 100vh; /* ocupa toda a altura da viewport */
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* tipografia legível */
+  color: var(--text); /* texto principal claro */
+  background: radial-gradient(circle at top, #2d2d2d 0%, var(--bg) 35%, var(--bg-2) 100%); /* fundo escuro com gradiente sutil */
+  line-height: 1.5; /* espaçamento de linha legível */
+}
+
+/* Cabeçalho e rodapé centralizados e responsivos. */
+header,
+footer {
+  text-align: center; /* centraliza o texto */
+  padding: clamp(1rem, 3vw, 2rem) 1rem; /* espaçamento responsivo */
+}
+
+/* Container do header para alinhar título e botão. */
+.header-container {
+  display: flex; /* flex layout */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  gap: 1rem; /* espaçamento entre título e botão */
+  position: relative; /* necessário para posicionamento */
+  margin-bottom: 0.5rem; /* separa do parágrafo */
+}
+
+/* Título do site - identidade Netflix. */
+header h1 {
+  margin: 0; /* remove espaçamento padrão */
+  color: #fff; /* texto branco */
+  letter-spacing: 0.1em; /* espaçamento entre letras tipo marca */
+  font-size: clamp(1.6rem, 4vw, 2.6rem); /* responsivo com mínimo/máximo */
+}
+
+/* Texto descritivo sob título. */
+header p {
+  margin: 0.25rem 0 0; /* pequena separação superior */
+  color: var(--muted); /* cor mais suave */
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem); /* responsivo */
+}
+
+/* Área principal com largura limitada e centralização. */
+main {
+  max-width: 1000px; /* limita largura em displays grandes */
+  margin: 0 auto; /* centraliza horizontalmente */
+  padding: clamp(1rem, 3vw, 3rem) 1rem 2.5rem; /* espaçamento responsivo */
+}
+
+/* Cartão da área de perfis com fundo translúcido e borda suave. */
+section {
+  background: rgba(0, 0, 0, 0.35); /* semitransparente */
+  border: 1px solid rgba(255, 255, 255, 0.08); /* borda clara suave */
+  border-radius: 16px; /* cantos arredondados */
+  backdrop-filter: blur(10px); /* efeito de desfoque no fundo */
+  box-shadow: var(--shadow); /* sombra profunda */
+  padding: 1.25rem; /* preenchimento interno */
+}
+
+/* Subtítulo para a seção de perfis. */
+section h2 {
+  margin: 0 0 1.2rem; /* espaço abaixo do título */
+  font-size: clamp(1.4rem, 3vw, 2rem); /* tamanho responsivo */
+  text-transform: uppercase; /* letras maiúsculas */
+  letter-spacing: 0.06em; /* espaçamento entre caracteres */
+  color: #fff; /* texto branco */
+}
+
+/* Grid responsivo para os cards de perfil. */
+.profiles {
+  display: grid; /* layout em grade */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* encaixa cards dinamicamente */
+  gap: 1rem; /* espaçamento entre cards */
+  list-style: none; /* remove bullets padrão da lista */
+  padding: 0; /* remove padding padrão de lista */
+  margin: 0; /* remove margin padrão de lista */
+}
+
+/* Card de perfil individual, com hover para destaque. */
+.profile {
+  background: var(--card); /* cartão levemente translúcido */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* borda clara sutil */
+  border-radius: 12px; /* cantos arredondados */
+  overflow: hidden; /* evita overflow do conteúdo */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); /* sombra leve */
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; /* animação suave */
+}
+
+.profile:hover,
+.profile:focus-within {
+  transform: translateY(-4px); /* sobe ao passar mouse */
+  border-color: rgba(229, 9, 20, 0.8); /* borda vermelha da marca */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); /* sombra mais intensa */
+}
+
+/* Figura dentro do card para imagem + legenda. */
+.profile figure {
+  margin: 0; /* remove o espaçamento padrão de figure */
+  display: grid; /* mantém imagem e caption alinhados */
+}
+
+/* Imagem do perfil ocupando todo o espaço do cartão. */
+.profile img {
+  display: block; /* remove branco embaixo da imagem */
+  width: 100%; /* ocupa toda a largura do pai */
+  height: auto; /* mantém proporção */
+  object-fit: cover; /* corta para preencher se necessário */
+}
+
+/* Legenda do perfil sobre fundo semitransparente escuro. */
+figcaption {
+  background: rgba(0, 0, 0, 0.65); /* fundo escuro translúcido */
+  color: #fff; /* texto branco */
+  padding: 0.8rem; /* espaçamento interno */
+  text-align: center; /* centraliza */
+  font-weight: 600; /* texto um pouco mais grosso */
+  font-size: 0.95rem; /* tamanho legível */
+}
+
+/* Estilo do rodapé. */
+footer p {
+  margin: 0; /* remove espaçamento default */
+  color: var(--muted); /* cor de texto secundária */
+  font-size: 0.9rem; /* leve redução de tamanho */
+}
+
+/* Botão de alternância de tema. */
+.theme-toggle {
+  background: var(--button-bg); /* fundo translúcido */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* borda suave */
+  color: var(--text); /* cor do texto/ícone */
+  border-radius: 50%; /* botão circular */
+  width: 2.5rem; /* largura do botão */
+  height: 2.5rem; /* altura do botão */
+  padding: 0; /* sem padding */
+  cursor: pointer; /* cursor de clique */
+  display: flex; /* flex para centralizar ícone */
+  align-items: center; /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+  font-size: 1.2rem; /* tamanho do ícone */
+  transition: background-color 0.3s ease, transform 0.2s ease; /* animação suave */
+}
+
+.theme-toggle:hover {
+  background: var(--button-hover); /* fundo mais escuro no hover */
+  transform: scale(1.1); /* cresce um pouco */
+}
+
+.theme-toggle:active {
+  transform: scale(0.95); /* comprime ao clicar */
+}
+
+/* Ícone do tema */
+.theme-icon {
+  display: block; /* garante que o ícone se comporta bem */
+  transition: transform 0.3s ease; /* animação suave do ícone */
+}
+
+/* ======== RESPONSIVIDADE POR DEVICE ======== */
+
+/* Mobile pequeno: até 479px (celulares muito pequenos, modo paisagem). */
+@media (max-width: 479px) {
+  body {
+    background: #090909; /* fundo mais escuro para melhor contraste em telas pequenas */
+    line-height: 1.4; /* reduz espaçamento de linha */
+  }
+
+  .header-container {
+    gap: 0.5rem; /* reduz espaçamento entre título e botão */
+  }
+
+  header h1 {
+    font-size: 1.4rem; /* reduz tamanho do título principal */
+  }
+
+  header p {
+    font-size: 0.85rem; /* reduz texto descritivo */
+  }
+
+  .theme-toggle {
+    width: 2.2rem; /* botão ligeiramente menor */
+    height: 2.2rem; /* botão ligeiramente menor */
+    font-size: 1rem; /* ícone menor */
+  }
+
+  main {
+    padding: 0.75rem 0.75rem 1.5rem; /* comprime espaçamento */
+  }
+
+  section {
+    padding: 0.85rem; /* reduz padding do cartão */
+    border-radius: 8px; /* cantos menos arredondados */
+  }
+
+  section h2 {
+    font-size: 1.2rem; /* título menor */
+    margin: 0 0 0.85rem; /* espaço reduzido */
+  }
+
+  .profiles {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* cards menores */
+    gap: 0.6rem; /* gap mais apertado */
+  }
+
+  figcaption {
+    padding: 0.6rem; /* padding reduzido */
+    font-size: 0.85rem; /* fonte menor */
+  }
+}
+
+/* Mobile médio: 480px a 767px (celulares e tablets verticais). */
+@media (min-width: 480px) and (max-width: 767px) {
+  body {
+    background: #111111; /* fundo intermediário */
+  }
+
+  header h1 {
+    font-size: 1.8rem; /* título um pouco maior que muito pequeno */
+  }
+
+  header p {
+    font-size: 0.95rem; /* descrição legível */
+  }
+
+  main {
+    padding: 1rem 1rem 2rem; /* espaçamento moderado */
+  }
+
+  section {
+    padding: 1rem; /* padding moderado */
+    border-radius: 12px; /* cantos médios */
+  }
+
+  section h2 {
+    font-size: 1.4rem; /* título médio */
+    margin: 0 0 1rem; /* espaço adequado */
+  }
+
+  .profiles {
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); /* cards médios */
+    gap: 0.85rem; /* gap confortável */
+  }
+
+  figcaption {
+    padding: 0.7rem; /* padding moderado */
+    font-size: 0.9rem; /* fonte legível */
+  }
+}
+
+/* Tablet: 768px a 1023px (tablets horizontais e pequenos desktops). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body {
+    line-height: 1.6; /* espaçamento maior em telas maiores */
+  }
+
+  main {
+    max-width: 800px; /* limita ainda mais para melhor leitura */
+    padding: 1.5rem 1.5rem 3rem; /* espaçamento amplo */
+  }
+
+  section {
+    padding: 1.5rem; /* padding amplo */
+    border-radius: 14px; /* cantos mais arredondados */
+  }
+
+  section h2 {
+    font-size: 1.7rem; /* título maior */
+    margin: 0 0 1.3rem; /* espaço aumentado */
+  }
+
+  .profiles {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* cards maiores */
+    gap: 1.2rem; /* gap amplo */
+  }
+
+  figcaption {
+    padding: 0.85rem; /* padding maior */
+    font-size: 1rem; /* fonte padrão */
+  }
+}
+
+/* Desktop: 1024px e acima (telas grandes, monitores). */
+@media (min-width: 1024px) {
+  main {
+    max-width: 1000px; /* aproveita espaço disponível */
+    padding: 2rem 2rem 3.5rem; /* espaçamento generoso */
+  }
+
+  section {
+    padding: 1.5rem; /* padding confortável */
+    border-radius: 16px; /* cantos bem arredondados */
+  }
+
+  section h2 {
+    font-size: 2rem; /* título grande */
+    margin: 0 0 1.5rem; /* espaço generoso */
+  }
+
+  .profiles {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* cards grandes */
+    gap: 1.5rem; /* gap generoso */
+  }
+
+  /* Efeito hover mais pronunciado em telas grandes. */
+  .profile:hover {
+    transform: translateY(-6px); /* sobe mais */
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7); /* sombra maior */
+  }
+
+  figcaption {
+    padding: 1rem; /* padding amplo */
+    font-size: 1rem; /* fonte maior */
+  }
+}
